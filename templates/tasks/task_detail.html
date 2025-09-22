@@ -1,0 +1,97 @@
+{% extends "dashboard_base.html" %}
+{% block title %}{{ task.title }} - SignalTrackr{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <!-- Task Info Card -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h4 class="card-title">{{ task.title }}</h4>
+      <p class="mb-1"><strong>Site:</strong> {{ task.site.site_code }}</p>
+      <p class="mb-1"><strong>Technician:</strong> {{ task.technician.user.get_full_name|default:"Unassigned" }}</p>
+      <p class="mb-1"><strong>Status:</strong> {{ task.get_status_display }}</p>
+      <p class="mb-1"><strong>Priority:</strong> {{ task.get_priority_display }}</p>
+      <p class="mb-1"><strong>Due Date:</strong> {{ task.due_date|date:"F j, Y"|default:"Not set" }}</p>
+      <p class="mb-0"><strong>Description:</strong> {{ task.description|default:"No description" }}</p>
+
+      <!-- Manager actions -->
+      {% if request.user.role == "manager" %}
+        <div class="mt-3 d-flex gap-2">
+          <a href="{% url 'task_update' task.pk %}" class="btn btn-outline-primary">Edit</a>
+        </div>
+      {% endif %}
+
+      <!-- Technician action -->
+      {% if request.user.role == "technician" and task.technician.user == request.user and task.status != "completed" %}
+        <div class="mt-3">
+          <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#completeTaskModal">
+            Mark as Complete
+          </button>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Map Card -->
+  {% if task.site.latitude and task.site.longitude %}
+  <div class="card shadow-sm mb-4">
+    <div class="card-header">
+      <h5 class="mb-0">Task Location</h5>
+    </div>
+    <div class="card-body p-0">
+      <div id="taskMap" style="height: 400px; width: 100%;"></div>
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+
+<!-- Task Completion Modal for Technicians -->
+<div class="modal fade" id="completeTaskModal" tabindex="-1" aria-labelledby="completeTaskModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form method="post" action="{% url 'task_complete' task.pk %}">
+        {% csrf_token %}
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title" id="completeTaskModalLabel">Complete Task</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="id_report_details" class="form-label">Report Details</label>
+            <textarea name="details" id="id_report_details" rows="4" class="form-control"
+                      placeholder="Describe the work done..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-success">Submit Report & Complete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Leaflet Map -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    {% if task.site.latitude and task.site.longitude %}
+    const map = L.map('taskMap').setView([{{ task.site.latitude }}, {{ task.site.longitude }}], 15);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    L.marker([{{ task.site.latitude }}, {{ task.site.longitude }}])
+      .addTo(map)
+      .bindPopup("<b>{{ task.site.site_name }}</b><br>{{ task.site.location }}")
+      .openPopup();
+
+    setTimeout(() => { map.invalidateSize(); }, 100);
+    {% endif %}
+});
+</script>
+{% endblock %}

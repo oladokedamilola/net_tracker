@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Verify Identity - SignalTrackr{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center m-5">
+  <div class="col-md-6">
+
+    <div class="card shadow-sm border-0 rounded-3">
+      <div class="card-header bg-primary text-white text-center">
+        <h4>Verify Your Identity</h4>
+      </div>
+      <div class="card-body">
+        <p class="text-muted text-center">
+          Please verify your identity with either your <strong>NIN</strong> or <strong>BVN</strong>
+          before accessing your dashboard.
+        </p>
+
+        <form method="post" id="verify-form" novalidate>
+          {% csrf_token %}
+
+          <!-- ID Type -->
+          <div class="mb-3">
+            <label for="{{ form.id_type.id_for_label }}" class="form-label">Choose ID type</label>
+            {{ form.id_type }}
+          </div>
+
+          <!-- ID Value -->
+          <div class="mb-3">
+            <label for="{{ form.id_value.id_for_label }}" id="id-label" class="form-label">Enter ID</label>
+            {{ form.id_value }}
+            <div id="id-feedback" class="form-text text-muted">
+              Must be exactly 11 digits.
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <a href="{% url 'login' %}" class="btn btn-link">Back to login</a>
+            <button type="submit" id="submit-btn" class="btn btn-primary" disabled>
+              Verify Identity
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4 text-center p-4">
+      <img src="https://media.giphy.com/media/4T7e4DmcrP9du/giphy.gif" 
+           alt="Success" class="img-fluid mb-3" style="max-width: 150px;">
+      <h5 class="fw-bold text-success">Identity Verified!</h5>
+      <p class="text-muted">Redirecting to your dashboard...</p>
+    </div>
+  </div>
+</div>
+
+<!-- ❌ Failure Modal -->
+<div class="modal fade" id="failureModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4 text-center p-4">
+      <img src="https://media.giphy.com/media/9Y5BbDSkSTiY8/giphy.gif" 
+           alt="Failure" class="img-fluid mb-3" style="max-width: 150px;">
+      <h5 class="fw-bold text-danger">Verification Failed</h5>
+      <p class="text-muted">The provided ID did not match our records.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const idType = document.getElementById("id_id_type");
+    const idValue = document.getElementById("id_id_value");
+    const idLabel = document.getElementById("id-label");
+    const feedback = document.getElementById("id-feedback");
+    const submitBtn = document.getElementById("submit-btn");
+
+    function updateLabel() {
+      if (idType.value === "nin") {
+        idLabel.textContent = "Enter NIN";
+        idValue.placeholder = "11-digit NIN";
+      } else {
+        idLabel.textContent = "Enter BVN";
+        idValue.placeholder = "11-digit BVN";
+      }
+    }
+
+    function validateInput() {
+      const value = idValue.value.trim();
+      if (value.length === 11 && /^\d+$/.test(value)) {
+        feedback.textContent = "✅ Valid — 11 digits entered.";
+        feedback.classList.add("text-success");
+        feedback.classList.remove("text-danger", "text-muted");
+        submitBtn.disabled = false;
+      } else {
+        feedback.textContent = "ℹ️ Must be exactly 11 digits.";
+        feedback.classList.add("text-danger");
+        feedback.classList.remove("text-success", "text-muted");
+        submitBtn.disabled = true;
+      }
+    }
+
+    idType.addEventListener("change", updateLabel);
+    idValue.addEventListener("input", validateInput);
+    updateLabel();
+    validateInput();
+
+    // ✅ Show modal on success or failure
+    {% if success %}
+      const successModal = new bootstrap.Modal(document.getElementById("successModal"));
+      successModal.show();
+      setTimeout(() => {
+        window.location.href = "{% url 'dashboard_redirect' %}";
+      }, 3000);
+    {% elif messages %}
+      {% for message in messages %}
+        {% if "error" in message.tags %}
+          const failureModal = new bootstrap.Modal(document.getElementById("failureModal"));
+          failureModal.show();
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  });
+</script>
+{% endblock %}

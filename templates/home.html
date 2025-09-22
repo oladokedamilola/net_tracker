@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}SignalTrackr — Home{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section d-flex align-items-center" 
+         style="background: url('{% static 'images/hero-network.jpg' %}') center/cover no-repeat; min-height: 80vh;">
+  <div class="container text-center text-md-start">
+    <div class="row">
+      <div class="col-md-8 col-lg-6">
+
+        <!-- Main Heading -->
+        <h1 class="fw-bold display-2" 
+            style="color: var(--signal-medium); text-shadow: 3px 3px 8px rgba(0,0,0,0.7);">
+          SignalTrackr
+        </h1>
+
+        <!-- Tagline -->
+        <p class="lead fw-semibold mb-3" 
+           style="color: #ffffff; font-size: 1.75rem; text-shadow: 2px 2px 6px rgba(0,0,0,0.7);">
+          Where coverage meets clarity.
+        </p>
+
+        <!-- Description -->
+        <p class="mb-4" 
+           style="color: #f9f9f9; font-size: 1.25rem; line-height: 1.6; text-shadow: 2px 2px 6px rgba(0,0,0,0.65);">
+          SignalTrackr helps your team track site coverage, optimize tasks, and log faults — 
+          built for telecom engineers.
+        </p>
+
+        <!-- Buttons -->
+        <a href="#" class="btn btn-lg me-2" 
+          style="background-color: var(--signal-strong); border-color: var(--signal-strong); color: #fff; font-weight: 600; box-shadow: 0 4px 10px rgba(0,0,0,0.3);"
+          data-bs-toggle="modal" data-bs-target="#registerChoiceModal">
+          Get Started
+        </a>
+
+        <a href="{% url 'login' %}" class="btn btn-lg btn-outline-light fw-semibold" 
+           style="text-shadow: 1px 1px 3px rgba(0,0,0,0.6);">
+          Login
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Features Section -->
+<section class="py-5">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4">Why Choose SignalTrackr?</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm p-4">
+          <div class="mb-3 text-primary">
+            <i class="bi bi-broadcast-pin display-4"></i>
+          </div>
+          <h5 class="fw-bold">Coverage Insights</h5>
+          <p class="text-muted">Track and visualize network strength across sites for better decision-making.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm p-4">
+          <div class="mb-3 text-success">
+            <i class="bi bi-people-fill display-4"></i>
+          </div>
+          <h5 class="fw-bold">Team Collaboration</h5>
+          <p class="text-muted">Assign tasks to technicians and monitor their progress in real time.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm p-4">
+          <div class="mb-3 text-warning">
+            <i class="bi bi-exclamation-triangle-fill display-4"></i>
+          </div>
+          <h5 class="fw-bold">Fault Management</h5>
+          <p class="text-muted">Log, track, and resolve faults quickly to keep networks running smoothly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- How It Works Section -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-5">How It Works</h2>
+    <div class="row text-center g-4">
+      <div class="col-md-4">
+        <div class="p-4">
+          <i class="bi bi-person-plus display-4 text-primary mb-3"></i>
+          <h5 class="fw-bold">1. Sign Up</h5>
+          <p class="text-muted">Create your free account as a manager or technician and join your team instantly.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4">
+          <i class="bi bi-kanban display-4 text-success mb-3"></i>
+          <h5 class="fw-bold">2. Assign & Track</h5>
+          <p class="text-muted">Managers assign tasks, technicians update progress, and everyone stays in sync.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4">
+          <i class="bi bi-graph-up display-4 text-warning mb-3"></i>
+          <h5 class="fw-bold">3. Optimize & Report</h5>
+          <p class="text-muted">Generate reports, monitor faults, and improve site coverage with real data.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Call to Action Section -->
+<section class="py-5 bg-primary text-white text-center mb-0">
+  <div class="container">
+    <h2 class="fw-bold mb-2">Ready to optimize your network?</h2>
+    <p class="mb-3">Join SignalTrackr today and give your team the tools to manage coverage and performance with ease.</p>
+    <a href="#" class="btn btn-light btn-lg me-2" data-bs-toggle="modal" data-bs-target="#registerChoiceModal">
+      Get Started
+    </a>
+    <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">Login</a>
+  </div>
+</section>
+
+
+{% endblock %}

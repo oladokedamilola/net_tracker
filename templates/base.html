@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SignalTrackr{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="icon" href="{% static 'images/fav-icon.png' %}" type="image/x-icon">
+
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand text-white fw-bold" style="color:#2ECC71" href="/">SignalTrackr</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+                    data-bs-target="#navbarNav" aria-controls="navbarNav" 
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'dashboard_redirect' %}">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">Logout</a></li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+                        <li class="nav-item">
+                          <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#registerChoiceModal">
+                            Register
+                          </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+<!-- Flash Messages -->
+<div class="position-fixed top-0 start-50 translate-middle-x mt-3 zindex-tooltip" style="width: 350px; max-width: 90%; z-index: 1050;">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show text-center" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>
+
+    <!-- Page Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+ <!-- 🌍 Global Register Modal -->
+<div class="modal fade" id="registerChoiceModal" tabindex="-1" aria-labelledby="registerChoiceLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow-lg border-0">
+      
+      <!-- Header -->
+      <div class="modal-header bg-primary text-white border-0 rounded-top-4">
+        <h5 class="modal-title fw-bold" id="registerChoiceLabel">
+          <i class="bi bi-person-plus-fill me-2"></i> Sign up as
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      
+      <!-- Body -->
+      <div class="modal-body text-center p-4">
+        <p class="text-muted mb-4">Choose the account type that best describes you:</p>
+        
+        <div class="d-grid gap-3">
+          <!-- Manager -->
+          <a href="{% url 'register_manager' %}" class="btn btn-primary btn-lg fw-semibold d-flex align-items-center justify-content-center gap-2">
+            <i class="bi bi-person-badge"></i> Manager
+          </a>
+          
+          <!-- Technician -->
+          <a href="{% url 'register_technician' %}" class="btn btn-outline-primary btn-lg fw-semibold d-flex align-items-center justify-content-center gap-2">
+            <i class="bi bi-tools"></i> Technician
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+ {% block footer %}
+<!-- Footer -->
+<footer class="footer bg-primary-dark text-white pt-0">
+  <div class="container text-center text-md-start">
+
+    <div class="row pt-4">
+      <!-- Branding -->
+      <div class="col-md-4 mb-3">
+        <h4 class="fw-bold" style="color: var(--signal-medium);">SignalTrackr</h4>
+        <p class="small mb-0">Where coverage meets clarity.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4 mb-3">
+        <h6 class="fw-bold text-uppercase">Quick Links</h6>
+        <ul class="list-unstyled mb-0">
+          <li><a href="/" class="text-white text-decoration-none">Home</a></li>
+          <li><a href="{% url 'login' %}" class="text-white text-decoration-none">Login</a></li>
+          <li>
+            <a href="#" class="text-white text-decoration-none" data-bs-toggle="modal" data-bs-target="#registerChoiceModal">
+              Register
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div class="col-md-4 mb-3">
+        <h6 class="fw-bold text-uppercase">Legal</h6>
+        <ul class="list-unstyled mb-0">
+          <li><a href="#" class="text-white text-decoration-none">Privacy Policy</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-2">
+
+    <!-- Copyright -->
+    <div class="text-center small text-white pb-2">
+      © 2025 SignalTrackr. All rights reserved.
+    </div>
+  </div>
+</footer>
+{% endblock footer %}
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    setTimeout(() => {
+      const alerts = document.querySelectorAll('.alert');
+      alerts.forEach(alert => {
+        // Fade out smoothly
+        alert.classList.remove('show');
+        alert.classList.add('hide');
+        setTimeout(() => alert.remove(), 500); // remove after fade
+      });
+    }, 7000); // 7 seconds
+  });
+</script>
+
+<style>
+  .alert.hide {
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+  }
+</style>
+     <!-- Bootstrap JS (needed for modal) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Bootstrap & Custom JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/flash.js' %}"></script>
+</body>
+</html>

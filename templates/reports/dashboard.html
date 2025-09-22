@@ -1,0 +1,152 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Reports Dashboard - SignalTrackr{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <h2 class="mb-4">Reports & Analytics</h2>
+
+  <!-- Quick Export Buttons -->
+  <div class="d-flex gap-2 mb-4 flex-wrap">
+    <a href="{% url 'export_tasks_csv' %}" class="btn btn-primary">Export Tasks CSV</a>
+    <a href="{% url 'export_faults_csv' %}" class="btn btn-secondary">Export Faults CSV</a>
+    <a href="{% url 'export_technicians_csv' %}" class="btn btn-info text-white">Export Technician Report</a>
+    <a href="{% url 'export_sites_csv' %}" class="btn btn-success">Export Site Report</a>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card p-3 text-center shadow-sm">
+        <h6>Total Tasks</h6>
+        <p class="display-6 mb-0">{{ total_tasks|default:"—" }}</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 text-center shadow-sm">
+        <h6>Completed Tasks</h6>
+        <p class="display-6 mb-0">{{ completed_tasks|default:"—" }}</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 text-center shadow-sm">
+        <h6>Open Faults</h6>
+        <p class="display-6 mb-0">{{ open_faults|default:"—" }}</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 text-center shadow-sm">
+        <h6>Resolved Faults</h6>
+        <p class="display-6 mb-0">{{ resolved_faults|default:"—" }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- Chart 1: Tasks by Status (Pie) -->
+    <div class="col-lg-6">
+      <div class="card p-3 shadow-sm">
+        <h5 class="mb-3">Tasks by Status</h5>
+        <canvas id="tasksByStatusChart" height="200"></canvas>
+      </div>
+    </div>
+
+    <!-- Chart 2: Faults by Status (Doughnut) -->
+    <div class="col-lg-6">
+      <div class="card p-3 shadow-sm">
+        <h5 class="mb-3">Faults by Status</h5>
+        <canvas id="faultsByStatusChart" height="200"></canvas>
+      </div>
+    </div>
+
+    <!-- Chart 3: Tasks per Technician (Bar) -->
+    <div class="col-lg-6">
+      <div class="card p-3 shadow-sm">
+        <h5 class="mb-3">Tasks per Technician</h5>
+        <canvas id="tasksPerTechnicianChart" height="200"></canvas>
+      </div>
+    </div>
+
+    <!-- Chart 4: Tasks per Site (Bar) -->
+    <div class="col-lg-6">
+      <div class="card p-3 shadow-sm">
+        <h5 class="mb-3">Tasks per Site</h5>
+        <canvas id="tasksPerSiteChart" height="200"></canvas>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  // Data passed from Django views as JSON-safe objects
+  const tasksByStatusData = {{ tasks_by_status|safe }};
+  const faultsByStatusData = {{ faults_by_status|safe }};
+  const tasksPerTechnicianData = {{ tasks_per_technician|safe }};
+  const tasksPerSiteData = {{ tasks_per_site|safe }};
+
+  // ===== Tasks by Status (Pie) =====
+  new Chart(document.getElementById('tasksByStatusChart'), {
+    type: 'pie',
+    data: {
+      labels: Object.keys(tasksByStatusData),
+      datasets: [{
+        data: Object.values(tasksByStatusData),
+        backgroundColor: ['#0077b6', '#90e0ef', '#00b4d8', '#caf0f8']
+      }]
+    },
+    options: { responsive: true }
+  });
+
+  // ===== Faults by Status (Doughnut) =====
+  new Chart(document.getElementById('faultsByStatusChart'), {
+    type: 'doughnut',
+    data: {
+      labels: Object.keys(faultsByStatusData),
+      datasets: [{
+        data: Object.values(faultsByStatusData),
+        backgroundColor: ['#ef233c', '#fca311', '#2ec4b6']
+      }]
+    },
+    options: { responsive: true }
+  });
+
+  // ===== Tasks per Technician (Bar) =====
+  new Chart(document.getElementById('tasksPerTechnicianChart'), {
+    type: 'bar',
+    data: {
+      labels: Object.keys(tasksPerTechnicianData),
+      datasets: [{
+        label: 'Number of Tasks',
+        data: Object.values(tasksPerTechnicianData),
+        backgroundColor: '#0077b6'
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+  });
+
+  // ===== Tasks per Site (Bar) =====
+  new Chart(document.getElementById('tasksPerSiteChart'), {
+    type: 'bar',
+    data: {
+      labels: Object.keys(tasksPerSiteData),
+      datasets: [{
+        label: 'Number of Tasks',
+        data: Object.values(tasksPerSiteData),
+        backgroundColor: '#2a9d8f'
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+  });
+});
+</script>
+{% endblock %}

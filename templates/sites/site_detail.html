@@ -1,0 +1,94 @@
+{% extends "dashboard_base.html" %}
+{% block title %}{{ site.site_name }} - SignalTrackr{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <!-- Site Info Card -->
+  <div class="card shadow-sm mb-4 hover-shadow">
+    <div class="card-body">
+      <h4 class="card-title">{{ site.site_name }} 
+        <small class="text-muted">({{ site.site_code }})</small>
+      </h4>
+      <p class="mb-1"><strong>Region:</strong> {{ site.region|title }}</p>
+      <p class="mb-1"><strong>Location:</strong> {{ site.location }}</p>
+      <p class="mb-0"><strong>Coordinates:</strong> 
+        {% if site.latitude and site.longitude %}
+          {{ site.latitude }}, {{ site.longitude }}
+        {% else %}
+          Not available
+        {% endif %}
+      </p>
+
+      {% if request.user.role == "manager" %}
+        <div class="mt-3 d-flex gap-2">
+          <a href="{% url 'site_update' site.pk %}" class="btn btn-outline-primary">Edit</a>
+          <a href="{% url 'site_delete' site.pk %}" class="btn btn-outline-danger">Delete</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Map Card -->
+  {% if site.latitude and site.longitude %}
+  <div class="card shadow-sm hover-shadow mb-4">
+    <div class="card-header">
+      <h5 class="mb-0">Site Location</h5>
+    </div>
+    <div class="card-body p-0">
+      <div id="siteMap"></div>
+    </div>
+  </div>
+  {% else %}
+  <div class="alert alert-warning">
+    <strong>Note:</strong> No geographic coordinates available for this site.
+  </div>
+  {% endif %}
+
+</div>
+
+<!-- Leaflet.js CSS & JS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+      crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    {% if site.latitude and site.longitude %}
+        const map = L.map('siteMap', { zoomControl: true }).setView([{{ site.latitude }}, {{ site.longitude }}], 15);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+        L.marker([{{ site.latitude }}, {{ site.longitude }}])
+          .addTo(map)
+          .bindPopup(`<b>{{ site.site_name }}</b><br>{{ site.location }}<br>Region: {{ site.region|title }}`)
+          .openPopup();
+
+        // Fix rendering inside card
+        setTimeout(() => map.invalidateSize(), 200);
+    {% endif %}
+});
+</script>
+
+<style>
+#siteMap {
+    height: 400px;
+    width: 100%;
+    border-radius: 0.25rem;
+}
+
+.card-body.p-0 {
+    height: 400px;
+    position: relative;
+}
+
+.hover-shadow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+</style>
+{% endblock %}

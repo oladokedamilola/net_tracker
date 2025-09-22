@@ -1,0 +1,50 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}
+{% if fault %}Edit Fault{% else %}Log New Fault{% endif %} - SignalTrackr
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+   <div class="row justify-content-center">
+     <div class="col-12 col-lg-10 col-xl-8 mx-auto">
+      <div class="card shadow-sm rounded-3">
+        <div class="card-header bg-primary text-white text-center">
+          <h4>{% if fault %}Edit Fault{% else %}Log New Fault{% endif %}</h4>
+        </div>
+        <div class="card-body">
+          <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              {{ form.description }}
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Site</label>
+              {{ form.site }}
+            </div>
+
+            {% if not task %}
+            <div class="mb-3">
+              <label class="form-label">Task</label>
+              {{ form.task }}
+            </div>
+            {% endif %}
+
+            <div class="mb-3">
+              <label class="form-label">Status</label>
+              {{ form.status }}
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+              {% if fault %}Update Fault{% else %}Create Fault{% endif %}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+Sites
+
+Site Name: Lagos Mainland Store
+Site Code: LM001
+Region: South
+Location: 12 Adeniran Ogunsanya Street, Surulere, Lagos
+Latitude / Longitude: 6.511, 3.385
+
+Site Name: Abuja Central Hub
+Site Code: ABJ002
+Region: Central
+Location: Plot 45, Herbert Macaulay Way, Wuse, Abuja
+Latitude / Longitude: 9.057, 7.495
+
+Site Name: Kano Industrial Depot
+Site Code: KN003
+Region: North
+Location: 78 Ahmadu Bello Way, Kano City
+Latitude / Longitude: 12.002, 8.591
+
+Tasks
+
+For Lagos Mainland Store (LM001)
+
+Inspect CCTV system
+
+Check air conditioning units
+
+Update POS software
+
+For Abuja Central Hub (ABJ002)
+
+Perform stock inventory
+
+Inspect emergency exit signage
+
+Test UPS backup generators
+
+For Kano Industrial Depot (KN003)
+
+Calibrate warehouse temperature sensors
+
+Conduct fire safety audit
+
+Update warehouse management software
+
+Faults
+
+For Lagos Mainland Store (LM001)
+
+CCTV camera #3 offline
+
+AC unit on second floor leaking
+
+POS software version outdated
+
+For Abuja Central Hub (ABJ002)
+
+Inventory mismatch found in aisle 4
+
+Emergency exit signs flickering
+
+UPS generator not starting automatically
+
+For Kano Industrial Depot (KN003)
+
+Temperature sensors reporting inconsistent readings
+
+Fire extinguishers missing inspection tags
+
+Warehouse software crashes on login

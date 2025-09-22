@@ -1,0 +1,50 @@
+{% extends "dashboard_base.html" %}
+{% block title %}{{ technician.user.get_full_name }} - SignalTrackr{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <!-- Technician Profile Card -->
+  <div class="card shadow-sm p-3 mb-4">
+    <div class="d-flex align-items-center">
+      <img src="{{ technician.user.profile_image.url|default:'{% static "images/default_user.png" %}' }}" 
+           class="rounded-circle me-3" alt="Profile Image" width="100" height="100">
+      <div>
+        <h4 class="mb-1">{{ technician.user.get_full_name }}</h4>
+        <p class="mb-0"><strong>Email:</strong> {{ technician.user.email }}</p>
+        <p class="mb-0"><strong>Specialty:</strong> {{ technician.specialty }}</p>
+        <p class="mb-0"><strong>Certification ID:</strong> {{ technician.certification_id }}</p>
+        {% if technician.position %}
+          <p class="mb-0"><strong>Position:</strong> {{ technician.position }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Assigned Tasks -->
+  <div class="card shadow-sm p-3">
+    <h5 class="mb-3">Assigned Tasks</h5>
+    {% if tasks %}
+      <ul class="list-group">
+        {% for task in tasks %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <strong>{{ task.title }}</strong> - {{ task.site.site_code }}
+              <p class="mb-0 text-muted">{{ task.description|default:"No description" }}</p>
+            </div>
+            <span class="badge 
+              {% if task.status == 'completed' %}bg-success
+              {% elif task.status == 'in_progress' %}bg-warning
+              {% else %}bg-secondary{% endif %}">
+              {{ task.get_status_display }}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-muted mb-0">No tasks assigned to this technician.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

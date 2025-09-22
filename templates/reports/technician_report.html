@@ -1,0 +1,75 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Technician Report - SignalTrackr{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Technician Report</h2>
+    <a href="{% url 'export_technicians_csv' %}" class="btn btn-primary">Export CSV</a>
+  </div>
+
+  <!-- Chart Card -->
+  <div class="card p-3 mb-4 shadow-sm">
+    <h5 class="mb-3">Tasks & Faults per Technician</h5>
+    <canvas id="techChart" height="150"></canvas>
+  </div>
+
+  <!-- Table Card -->
+  <div class="card shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Technician</th>
+            <th>Total Tasks</th>
+            <th>Completed Tasks</th>
+            <th>Open Faults</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for tech in data %}
+            <tr>
+              <td>{{ tech.user.get_full_name|default:tech.technician_id }}</td>
+              <td>{{ tech.total_tasks|default:"0" }}</td>
+              <td>{{ tech.completed_tasks|default:"0" }}</td>
+              <td>{{ tech.open_faults|default:"0" }}</td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="4" class="text-center text-muted">No technicians found.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const techLabels = {{ data.values_list('user__first_name', flat=True)|list|safe }};
+  const totalTasks = {{ data.values_list('total_tasks', flat=True)|list|safe }};
+  const completedTasks = {{ data.values_list('completed_tasks', flat=True)|list|safe }};
+  const openFaults = {{ data.values_list('open_faults', flat=True)|list|safe }};
+
+  new Chart(document.getElementById('techChart'), {
+    type: 'bar',
+    data: {
+      labels: techLabels,
+      datasets: [
+        { label: 'Total Tasks', data: totalTasks, backgroundColor: '#0077b6' },
+        { label: 'Completed Tasks', data: completedTasks, backgroundColor: '#00b4d8' },
+        { label: 'Open Faults', data: openFaults, backgroundColor: '#ef233c' },
+      ]
+    },
+    options: {
+      responsive: true,
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } },
+      plugins: { legend: { position: 'top' } }
+    }
+  });
+});
+</script>
+{% endblock %}

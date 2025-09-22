@@ -1,0 +1,52 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Faults - SignalTrackr{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Faults</h2>
+  <a href="{% url 'fault_create' 0 %}" class="btn btn-primary">+ Log Fault</a>
+</div>
+
+{% if faults %}
+<div class="card shadow-sm">
+  <table class="table table-hover align-middle mb-0">
+    <thead class="table-dark">
+      <tr>
+        <th>Description</th>
+        <th>Site</th>
+        <th>Task</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for fault in faults %}
+        <tr>
+          <td>{{ fault.description }}</td>
+          <td>{{ fault.site }}</td>
+          <td>{{ fault.task }}</td>
+          <td>
+            <span class="badge 
+              {% if fault.status == 'open' %}bg-warning
+              {% elif fault.status == 'in_progress' %}bg-info
+              {% elif fault.status == 'resolved' %}bg-success
+              {% else %}bg-secondary{% endif %}">
+              {{ fault.get_status_display }}
+            </span>
+          </td>
+          <td>
+            <a href="{% url 'fault_detail' fault.pk %}" class="btn btn-sm btn-outline-secondary">
+              View
+            </a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="text-center text-muted mt-4">
+  You haven't logged any faults yet.
+</p>
+{% endif %}
+{% endblock %}

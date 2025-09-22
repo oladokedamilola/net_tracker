@@ -1,0 +1,18 @@
+python -m venv venv
+
+venv\scripts\activate
+
+pip install -r requirements.txt
+
+python manage.py makemigrations accounts core faults reports sites tasks technicians
+
+python manage.py migrate
+
+python manage.py seed_identities
+
+python manage.py runserver
+
+
+// year-month-day
+
+

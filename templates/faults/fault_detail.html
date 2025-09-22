@@ -1,0 +1,91 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block title %}Fault Detail - SignalTrackr{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <!-- Page Header + Actions -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Fault Details</h2>
+    <div>
+      {% if can_edit_or_delete %}
+        <a href="{% url 'fault_update' fault.pk %}" class="btn btn-outline-primary me-2">Edit</a>
+        <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteFaultModal">Delete</button>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Fault Info Card -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="card-title">
+        Task: <a href="{% url 'task_detail' fault.task.pk %}">{{ fault.task.title }}</a>
+      </h5>
+      <p class="card-text"><strong>Description:</strong> {{ fault.description }}</p>
+      <p class="card-text"><strong>Status:</strong> {{ fault.get_status_display }}</p>
+      <p class="card-text"><small class="text-muted">Created at: {{ fault.created_at|date:"M d, Y H:i" }}</small></p>
+      <p class="card-text"><small class="text-muted">Last updated: {{ fault.updated_at|date:"M d, Y H:i" }}</small></p>
+    </div>
+  </div>
+
+  <!-- Site Map Card -->
+  {% if fault.site.latitude and fault.site.longitude %}
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Site Location: {{ fault.site.site_name }}</h5>
+      <div id="siteMap" style="height: 400px;"></div>
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteFaultModal" tabindex="-1" aria-labelledby="deleteFaultModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title" id="deleteFaultModalLabel">Confirm Delete</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to delete this fault? This action cannot be undone.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <form method="post" action="{% url 'fault_delete' fault.pk %}" class="d-inline">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Delete Fault</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Leaflet.js -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+{% if fault.site.latitude and fault.site.longitude %}
+<script>
+  const siteLat = {{ fault.site.latitude }};
+  const siteLng = {{ fault.site.longitude }};
+  const siteName = "{{ fault.site.site_name|escapejs }}";
+
+  const map = L.map('siteMap').setView([siteLat, siteLng], 15);
+
+  // Add OpenStreetMap tiles
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  // Add marker
+  L.marker([siteLat, siteLng]).addTo(map)
+      .bindPopup(siteName)
+      .openPopup();
+</script>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,158 @@
+{% extends "dashboard_base.html" %}
+{% block title %}{{ site.site_name|default:"New Site" }} - SignalTrackr{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+ <div class="row justify-content-center">
+     <div class="col-12 col-lg-10 col-xl-8 mx-auto">
+      <div class="card shadow-sm rounded-3">
+        <div class="card-header bg-primary text-white text-center">
+          <h4>{{ site.site_name|default:"New Site" }}</h4>
+        </div>
+        <div class="card-body">
+          <form method="post">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label for="id_site_name" class="form-label">Site Name</label>
+        {{ form.site_name }}
+    </div>
+
+    <div class="mb-3">
+        <label for="id_site_code" class="form-label">Site Code</label>
+        {{ form.site_code }}
+    </div>
+
+    <div class="mb-3">
+        <label for="id_region" class="form-label">Region</label>
+        {{ form.region }}
+    </div>
+
+    <div class="mb-3">
+        <label for="id_location" class="form-label">Location</label>
+        {{ form.location }}
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <div class="mb-3">
+                <label for="id_latitude" class="form-label">Latitude</label>
+                {{ form.latitude }}
+            </div>
+        </div>
+        <div class="col">
+            <div class="mb-3">
+                <label for="id_longitude" class="form-label">Longitude</label>
+                {{ form.longitude }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Preview -->
+    <div class="mb-3 position-relative">
+        <label class="form-label">Map Preview</label>
+
+        <!-- Spinner -->
+        <div id="mapSpinner" class="position-absolute top-50 start-50 translate-middle d-none">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading map...</span>
+            </div>
+        </div>
+
+        <!-- Map container -->
+        <div id="map" style="height: 300px; width: 100%; border-radius: 0.375rem; display: none;"></div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+        <a href="{% url 'site_list' %}" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Save</button>
+    </div>
+</form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Leaflet.js CSS & JS -->
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  crossorigin=""
+/>
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  crossorigin=""
+></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const latInput = document.getElementById("id_latitude");
+    const lngInput = document.getElementById("id_longitude");
+    const mapElement = document.getElementById("map");
+    const spinner = document.getElementById("mapSpinner");
+
+    let map = null;
+    let marker = null;
+
+    function showSpinner() {
+        spinner.classList.remove("d-none");
+        mapElement.style.display = "none";
+    }
+
+    function hideSpinner() {
+        spinner.classList.add("d-none");
+        mapElement.style.display = "block";
+    }
+
+    function tryInitializeMap() {
+        const lat = parseFloat(latInput.value);
+        const lng = parseFloat(lngInput.value);
+
+        if (isNaN(lat) || isNaN(lng)) {
+            showSpinner();
+            return;
+        }
+
+        // Initialize map if not already done
+        if (!map) {
+            showSpinner();
+            mapElement.style.display = "block";
+
+            map = L.map("map").setView([lat, lng], 13);
+
+            const tiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                attribution: '&copy; OpenStreetMap contributors'
+            });
+
+            tiles.addTo(map);
+
+            // Hide spinner when tiles finish loading
+            tiles.on('load', function() {
+                hideSpinner();
+            });
+
+            marker = L.marker([lat, lng], { draggable: true }).addTo(map);
+
+            marker.on("dragend", function() {
+                const pos = marker.getLatLng();
+                latInput.value = pos.lat.toFixed(6);
+                lngInput.value = pos.lng.toFixed(6);
+            });
+        } else {
+            // Update existing map & marker
+            marker.setLatLng([lat, lng]);
+            map.setView([lat, lng], 13);
+        }
+
+        setTimeout(() => map.invalidateSize(), 200);
+    }
+
+    latInput.addEventListener("input", tryInitializeMap);
+    lngInput.addEventListener("input", tryInitializeMap);
+
+    // Initialize map if editing existing coordinates
+    tryInitializeMap();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Register as Technician{% endblock %}
+
+{% block content %}
+<style>
+  .form-errors {
+    color: #dc3545;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #f5c2c7;
+    background-color: #f8d7da;
+    border-radius: 0.5rem;
+  }
+</style>
+
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light m-5">
+  <div class="card shadow-lg rounded-4 border-0" style="max-width: 540px; width: 100%;">
+    <div class="card-body p-4">
+      <h2 class="h4 fw-bold mb-4 text-center text-success">Register as Technician</h2>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="form-errors">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <!-- First Name -->
+        <div class="mb-3">
+          <label for="id_first_name" class="form-label">First Name</label>
+          {{ form.first_name }}
+          <div class="invalid-feedback d-block">{{ form.first_name.errors }}</div>
+        </div>
+
+        <!-- Last Name -->
+        <div class="mb-3">
+          <label for="id_last_name" class="form-label">Last Name</label>
+          {{ form.last_name }}
+          <div class="invalid-feedback d-block">{{ form.last_name.errors }}</div>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label for="id_email" class="form-label">Email</label>
+          {{ form.email }}
+          <div class="invalid-feedback d-block">{{ form.email.errors }}</div>
+        </div>
+
+        <!-- Date of Birth -->
+        <div class="mb-3">
+          <label for="id_date_of_birth" class="form-label">Date of Birth</label>
+          {{ form.date_of_birth }}
+          <div class="invalid-feedback d-block">{{ form.date_of_birth.errors }}</div>
+        </div>
+
+        {% include "partials/_password_fields.html" %}
+
+        <button type="submit" class="btn btn-success w-100 py-2 shadow-sm">Register</button>
+      </form>
+
+      <p class="mt-4 text-center text-muted small">
+        Already have an account?
+        <a href="{% url 'login' %}" class="fw-semibold text-decoration-none">Login here</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+{% include "partials/_password_script.html" %}
+{% endblock %}

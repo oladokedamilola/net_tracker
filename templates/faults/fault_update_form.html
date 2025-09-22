@@ -1,0 +1,60 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}
+Edit Fault - SignalTrackr
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-10 col-xl-8 mx-auto">
+      <div class="card shadow-sm rounded-3">
+        <div class="card-header bg-primary text-white text-center">
+          <h4>Edit Fault</h4>
+        </div>
+        <div class="card-body">
+          <form method="post">
+            {% csrf_token %}
+
+            <!-- Readonly display for Site -->
+            <div class="mb-3">
+              <label class="form-label">Site</label>
+              {{ form.site_display }}
+            </div>
+
+            <!-- Readonly display for Task -->
+            <div class="mb-3">
+              <label class="form-label">Task</label>
+              {{ form.task_display }}
+            </div>
+
+            <!-- Editable Description -->
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              {{ form.description }}
+              {% for error in form.description.errors %}
+                <div class="text-danger">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <!-- Editable Status -->
+            <div class="mb-3">
+              <label class="form-label">Status</label>
+              {{ form.status }}
+              {% for error in form.status.errors %}
+                <div class="text-danger">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <!-- Hidden actual fields to preserve values -->
+            {{ form.site }}
+            {{ form.task }}
+
+            <button type="submit" class="btn btn-primary w-100">Update Fault</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,224 @@
+
+[
+  {
+    "model": "accounts.ninrecord",
+    "pk": 1,
+    "fields": {
+      "nin": "10000000001",
+      "first_name": "Alice",
+      "middle_name": "Joy",
+      "last_name": "Okoro",
+      "date_of_birth": "1990-01-01"
+    }
+  },
+  {
+    "model": "accounts.ninrecord",
+    "pk": 2,
+    "fields": {
+      "nin": "10000000002",
+      "first_name": "Benjamin",
+      "middle_name": "Tunde",
+      "last_name": "Adeyemi",
+      "date_of_birth": "1985-03-15"
+    }
+  },
+  {
+    "model": "accounts.ninrecord",
+    "pk": 3,
+    "fields": {
+      "nin": "10000000003",
+      "first_name": "Chinwe",
+      "middle_name": "Ngozi",
+      "last_name": "Eze",
+      "date_of_birth": "1992-07-21"
+    }
+  },
+  {
+    "model": "accounts.ninrecord",
+    "pk": 4,
+    "fields": {
+      "nin": "10000000004",
+      "first_name": "David",
+      "middle_name": "Kalu",
+      "last_name": "Nwosu",
+      "date_of_birth": "1988-09-10"
+    }
+  },
+  {
+    "model": "accounts.ninrecord",
+    "pk": 5,
+    "fields": {
+      "nin": "10000000005",
+      "first_name": "Esther",
+      "middle_name": "Ada",
+      "last_name": "Onyeka",
+      "date_of_birth": "1995-05-05"
+    }
+  },
+  {
+    "model": "accounts.ninrecord",
+    "pk": 6,
+    "fields": {
+      "nin": "10000000006",
+      "first_name": "Felix",
+      "middle_name": "Olu",
+      "last_name": "Bamidele",
+      "date_of_birth": "1983-11-19"
+    }
+  },
+  {
+    "model": "accounts.ninrecord",
+    "pk": 7,
+    "fields": {
+      "nin": "10000000007",
+      "first_name": "Grace",
+      "middle_name": "Chinyere",
+      "last_name": "Ibrahim",
+      "date_of_birth": "1997-02-08"
+    }
+  },
+  {
+    "model": "accounts.ninrecord",
+    "pk": 8,
+    "fields": {
+      "nin": "10000000008",
+      "first_name": "Hassan",
+      "middle_name": "Musa",
+      "last_name": "Abubakar",
+      "date_of_birth": "1989-12-30"
+    }
+  },
+  {
+    "model": "accounts.ninrecord",
+    "pk": 9,
+    "fields": {
+      "nin": "10000000009",
+      "first_name": "Ifeoma",
+      "middle_name": "Chika",
+      "last_name": "Okafor",
+      "date_of_birth": "1993-04-14"
+    }
+  },
+  {
+    "model": "accounts.ninrecord",
+    "pk": 10,
+    "fields": {
+      "nin": "10000000010",
+      "first_name": "John",
+      "middle_name": "Emeka",
+      "last_name": "Oladipo",
+      "date_of_birth": "1987-07-07"
+    }
+  },
+
+  {
+    "model": "accounts.bvnrecord",
+    "pk": 1,
+    "fields": {
+      "bvn": "20000000001",
+      "first_name": "Kemi",
+      "middle_name": "Adeola",
+      "last_name": "Fashola",
+      "date_of_birth": "1991-09-09"
+    }
+  },
+  {
+    "model": "accounts.bvnrecord",
+    "pk": 2,
+    "fields": {
+      "bvn": "20000000002",
+      "first_name": "Lukman",
+      "middle_name": "Segun",
+      "last_name": "Balogun",
+      "date_of_birth": "1984-02-22"
+    }
+  },
+  {
+    "model": "accounts.bvnrecord",
+    "pk": 3,
+    "fields": {
+      "bvn": "20000000003",
+      "first_name": "Mary",
+      "middle_name": "Oluwatoyin",
+      "last_name": "Ajayi",
+      "date_of_birth": "1996-06-11"
+    }
+  },
+  {
+    "model": "accounts.bvnrecord",
+    "pk": 4,
+    "fields": {
+      "bvn": "20000000004",
+      "first_name": "Nnamdi",
+      "middle_name": "Chukwu",
+      "last_name": "Okeke",
+      "date_of_birth": "1982-10-28"
+    }
+  },
+  {
+    "model": "accounts.bvnrecord",
+    "pk": 5,
+    "fields": {
+      "bvn": "20000000005",
+      "first_name": "Oluwaseun",
+      "middle_name": "Ayodele",
+      "last_name": "Bakare",
+      "date_of_birth": "1994-01-19"
+    }
+  },
+  {
+    "model": "accounts.bvnrecord",
+    "pk": 6,
+    "fields": {
+      "bvn": "20000000006",
+      "first_name": "Patience",
+      "middle_name": "Ngozi",
+      "last_name": "Okafor",
+      "date_of_birth": "1989-03-23"
+    }
+  },
+  {
+    "model": "accounts.bvnrecord",
+    "pk": 7,
+    "fields": {
+      "bvn": "20000000007",
+      "first_name": "Qudus",
+      "middle_name": "Olamide",
+      "last_name": "Afolabi",
+      "date_of_birth": "1992-12-12"
+    }
+  },
+  {
+    "model": "accounts.bvnrecord",
+    "pk": 8,
+    "fields": {
+      "bvn": "20000000008",
+      "first_name": "Ruth",
+      "middle_name": "Ngozi",
+      "last_name": "Eze",
+      "date_of_birth": "1990-06-06"
+    }
+  },
+  {
+    "model": "accounts.bvnrecord",
+    "pk": 9,
+    "fields": {
+      "bvn": "20000000009",
+      "first_name": "Samuel",
+      "middle_name": "Ifeanyi",
+      "last_name": "Chukwu",
+      "date_of_birth": "1986-08-25"
+    }
+  },
+  {
+    "model": "accounts.bvnrecord",
+    "pk": 10,
+    "fields": {
+      "bvn": "20000000010",
+      "first_name": "Tosin",
+      "middle_name": "Adedayo",
+      "last_name": "Ogunleye",
+      "date_of_birth": "1998-11-03"
+    }
+  }
+]

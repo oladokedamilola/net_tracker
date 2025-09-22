@@ -1,0 +1,43 @@
+<!-- notifications/list.html -->
+{% extends "dashboard_base.html" %}
+{% block title %}Notifications{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h3>Notifications</h3>
+  {% if notifications %}
+    <ul class="list-group">
+      {% for notif in notifications %}
+        <li class="list-group-item d-flex justify-content-between align-items-center 
+            {% if not notif.is_read %}fw-bold{% endif %}" 
+            data-id="{{ notif.id }}" onclick="markAsRead(this)">
+          <a href="{{ notif.get_absolute_url }}">{{ notif.title }} - {{ notif.message }}</a>
+          <span class="text-muted small">{{ notif.created_at|timesince }} ago</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-muted">No notifications yet.</p>
+  {% endif %}
+</div>
+
+<script>
+function markAsRead(element) {
+    const notifId = element.dataset.id;
+    fetch("{% url 'mark_notification_read' 0 %}".replace("0", notifId), {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": "{{ csrf_token }}",
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({})
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success) {
+            element.classList.remove("fw-bold");
+        }
+    });
+}
+</script>
+{% endblock %}

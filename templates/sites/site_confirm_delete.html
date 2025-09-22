@@ -1,0 +1,12 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Delete Site - SignalTrackr{% endblock %}
+
+{% block content %}
+<div class="card text-center">
+  <h3>Are you sure you want to delete {{ object.user.get_full_name }}?</h3>
+  <form method="post">{% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, delete</button>
+    <a href="{% url 'technician_list' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

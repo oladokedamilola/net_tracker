@@ -1,0 +1,100 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+{% block title %}Technician Dashboard - SignalTrackr{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <!-- Page Header -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2>Technician Dashboard</h2>
+      <p class="text-muted">Overview of your tasks, faults, and assigned sites.</p>
+    </div>
+  </div>
+
+  <!-- Profile Card Row (centered, rectangular, fixed content) -->
+  <div class="row mb-4 justify-content-center">
+    <div class="col-12 col-md-6">
+      <div class="card d-flex flex-row align-items-center shadow-sm" style="height: 140px; padding: 1rem;">
+        {% if request.user.profile_image %}
+          <img src="{{ request.user.profile_image.url }}" 
+               class="rounded-circle me-3" alt="Profile" style="width: 90px; height: 90px; object-fit: cover;">
+        {% else %}
+          <img src="{% static 'images/default-user.png' %}" 
+               class="rounded-circle me-3" alt="Profile" style="width: 90px; height: 90px; object-fit: cover;">
+        {% endif %}
+        <div class="d-flex flex-column justify-content-center" style="flex: 1; overflow: hidden;">
+          <h5 class="mb-1 text-truncate" style="max-width: 100%;">{{ greeting }},</h5>
+          <p class="mb-1 text-muted text-truncate" style="max-width: 100%;">{{ request.user.email }}</p>
+          <p class="mb-0 text-muted text-truncate" style="max-width: 100%;">Role: {{ request.user.get_role_display }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <div class="row g-3">
+
+    <!-- Stats Cards -->
+    <div class="col-md-6">
+      <div class="card text-white bg-primary text-center p-3 shadow-sm hover-shadow">
+        <i class="bi bi-list-task display-6 mb-1"></i>
+        <h6>Open Tasks</h6>
+        <p class="display-6 mb-0">{{ open_tasks_count|default:"—" }}</p>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card text-white bg-success text-center p-3 shadow-sm hover-shadow">
+        <i class="bi bi-check2-circle display-6 mb-1"></i>
+        <h6>Completed Tasks</h6>
+        <p class="display-6 mb-0">{{ completed_tasks_count|default:"—" }}</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="card mt-4 p-3 shadow-sm">
+    <h6>Quick Actions</h6>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{% url 'task_list' %}" class="btn btn-outline-primary btn-lg">
+        <i class="bi bi-list-task"></i> View My Tasks
+      </a>
+      <a href="{% url 'fault_list' %}" class="btn btn-outline-danger btn-lg">
+        <i class="bi bi-bug"></i> Report Fault
+      </a>
+    </div>
+  </div>
+
+  <!-- Recent Tasks -->
+  <div class="card mt-4 p-3 shadow-sm">
+    <h6>Recent Tasks</h6>
+    {% if my_tasks %}
+      <ul class="list-group list-group-flush">
+        {% for task in my_tasks %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <a href="{% url 'task_detail' task.pk %}">{{ task.title }}</a>
+            <span class="badge {% if task.status == 'open' %}bg-warning{% elif task.status == 'in_progress' %}bg-info{% elif task.status == 'completed' %}bg-success{% else %}bg-secondary{% endif %}">
+              {{ task.status|title }}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-muted mb-0">No recent tasks to display.</p>
+    {% endif %}
+  </div>
+
+</div>
+
+<!-- Hover animation for cards -->
+<style>
+.hover-shadow:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+</style>
+{% endblock %}
